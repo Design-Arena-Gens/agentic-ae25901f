@@ -1,0 +1,60 @@
+<aside class="neon-border rounded-2xl bg-graphite-800 p-6 text-sm text-gray-100">
+  <header class="mb-6 flex items-center justify-between">
+    <h2 class="text-lg font-semibold tracking-wide text-accent-cyan">Platform Settings</h2>
+    <span class="rounded-full border border-accent-cyan px-3 py-1 text-xs uppercase tracking-[0.3em] text-accent-cyan/80">
+      Secure
+    </span>
+  </header>
+
+  <section class="space-y-4">
+    <ng-container *ngFor="let field of keyFields">
+      <label class="block">
+        <span class="mb-1 block text-xs text-gray-400">{{ field.label }}</span>
+        <input
+          type="password"
+          class="w-full rounded-lg border border-graphite-700 bg-graphite-900 px-3 py-2 text-accent-amber outline-none transition focus:border-accent-cyan focus:shadow-neon"
+          [value]="connectionKeys()[field.key]"
+          (input)="updateKey(field.key, $event)"
+          autocomplete="off"
+        />
+      </label>
+    </ng-container>
+  </section>
+
+  <section class="mt-8">
+    <h3 class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gray-400">Trade Engine</h3>
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-xs text-gray-400">Lot Size</span>
+        <div class="flex items-center gap-3">
+          <button class="rounded-full bg-graphite-700 px-3 py-1 text-lg text-gray-200 transition hover:bg-accent-magenta/60" (click)="decreaseLot()">−</button>
+          <span class="w-20 text-center text-base text-accent-amber">{{ tradeSettings().lotSize | number:'1.2-2' }}</span>
+          <button class="rounded-full bg-graphite-700 px-3 py-1 text-lg text-gray-200 transition hover:bg-accent-magenta/60" (click)="increaseLot()">+</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span class="text-xs text-gray-400">Leverage</span>
+        <div class="flex items-center gap-3">
+          <button class="rounded-full bg-graphite-700 px-3 py-1 text-lg text-gray-200 transition hover:bg-accent-magenta/60" (click)="decreaseLeverage()">−</button>
+          <span class="w-20 text-center text-base text-accent-amber">{{ tradeSettings().leverage | number:'1.1-1' }}x</span>
+          <button class="rounded-full bg-graphite-700 px-3 py-1 text-lg text-gray-200 transition hover:bg-accent-magenta/60" (click)="increaseLeverage()">+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-8">
+    <h3 class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gray-400">Telegram</h3>
+    <label class="block">
+      <span class="mb-1 block text-xs text-gray-400">Bot Token</span>
+      <input
+        type="password"
+        class="w-full rounded-lg border border-graphite-700 bg-graphite-900 px-3 py-2 text-accent-amber outline-none transition focus:border-accent-cyan focus:shadow-neon"
+        [value]="telegram()"
+        (input)="updateTelegram($event)"
+        autocomplete="off"
+      />
+    </label>
+  </section>
+</aside>

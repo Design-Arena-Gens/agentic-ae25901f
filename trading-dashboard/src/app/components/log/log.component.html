@@ -1,0 +1,19 @@
+<section class="neon-border flex h-full flex-col rounded-2xl bg-graphite-800">
+  <header class="flex items-center justify-between border-b border-graphite-700/70 px-6 py-4">
+    <h2 class="text-lg font-semibold text-accent-cyan">Live Logs</h2>
+    <span class="text-xs uppercase tracking-[0.3em] text-gray-500">Model Channel</span>
+  </header>
+  <div
+    #logViewport
+    class="flex-1 overflow-y-auto bg-black/80 px-6 py-4 text-xs leading-6 text-gray-100"
+  >
+    <ul class="space-y-2">
+      <li
+        *ngFor="let log of logs(); let idx = index"
+        class="rounded border border-gray-700/60 bg-black/60 px-3 py-2 text-[11px] text-gray-300 shadow-inner"
+      >
+        <span class="mr-2 text-accent-magenta/80">[{{ idx + 1 | number:'2.0' }}]</span>{{ log }}
+      </li>
+    </ul>
+  </div>
+</section>
